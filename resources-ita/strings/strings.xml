@@ -208,4 +208,5 @@
     <string id="settings_top_show_moon" scope="settings">Mostra la Luna</string>
     <string id="settings_moon_left_icon" scope="settings">Modalità Luna: icona di stato a sinistra</string>
     <string id="settings_moon_right_icon" scope="settings">Modalità Luna: icona di stato a destra</string>
+    <string id="settings_temp_degree_only" scope="settings">Temperatura: mostra ° al posto di C/F (ha la precedenza)</string>
 </strings>

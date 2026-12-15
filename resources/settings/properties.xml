@@ -10,6 +10,7 @@
     <property id="tempUnit" type="number">0</property>
     <property id="distanceUnit" type="number">0</property>
     <property id="showTempUnit" type="boolean">true</property>
+    <property id="tempDegreeOnly" type="boolean">false</property>
     <property id="windUnit" type="number">0</property>
     <property id="precipAmountUnit" type="number">0</property>
     <property id="pressureUnit" type="number">0</property>

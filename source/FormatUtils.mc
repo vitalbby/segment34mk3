@@ -3,11 +3,12 @@ import Toybox.Lang;
 import Toybox.Math;
 import Toybox.Time;
 
-function formatTemperature(temp, propShowTempUnit as Boolean, tempUnit as String) as String {
-    if(propShowTempUnit) {
-        return temp.format("%d") + tempUnit;
-    }
-    return temp.format("%d");
+function temperatureSuffix(showUnit as Boolean, degreeOnly as Boolean, unit as String) as String {
+    return degreeOnly ? "°" : (showUnit ? unit : "");
+}
+
+function formatTemperature(temp, suffix as String) as String {
+    return temp.format("%d") + suffix;
 }
 
 function convertTemperature(temp as Numeric, unit as String) as Numeric {

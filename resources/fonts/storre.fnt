@@ -1,7 +1,7 @@
 info face="Storre" size=15 bold=0 italic=0 smooth=1 spacing=1,1
-common lineHeight=15 base=10 scaleW=239 scaleH=20 pages=1
+common lineHeight=15 base=10 scaleW=241 scaleH=20 pages=1
 page id=0 file="storre.png"
-chars count=60
+chars count=85
 
 char id=65 x=0 y=0 width=6 height=10 xoffset=0 yoffset=3 xadvance=8 page=0
 char id=66 x=8 y=0 width=6 height=10 xoffset=0 yoffset=3 xadvance=8 page=0
@@ -89,3 +89,4 @@ char id=192 x=16 y=20 width=6 height=15 xoffset=0 yoffset=0 xadvance=8 page=0
 char id=262 x=111 y=20 width=6 height=15 xoffset=0 yoffset=0 xadvance=8 page=0
 char id=323 x=141 y=20 width=6 height=15 xoffset=0 yoffset=0 xadvance=8 page=0
 char id=377 x=134 y=20 width=6 height=15 xoffset=0 yoffset=0 xadvance=8 page=0
+char id=176 x=233 y=0 width=7 height=7 xoffset=1 yoffset=1 xadvance=9 page=0

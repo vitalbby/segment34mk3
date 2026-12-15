@@ -1434,6 +1434,10 @@
         </settingConfig>
     </setting>
 
+    <setting propertyKey="@Properties.tempDegreeOnly" title="@Strings.settings_temp_degree_only">
+        <settingConfig type="boolean" />
+    </setting>
+
     <setting propertyKey="@Properties.showTempUnit" title="@Strings.settings_show_temp_unit">
         <settingConfig type="boolean" />
     </setting>

@@ -173,6 +173,7 @@ class Segment34View extends WatchUi.WatchFace {
     hidden var propTimeSeparator as Number = 0;
     hidden var propTempUnit as Number = 0;
     hidden var propShowTempUnit as Boolean = true;
+    hidden var propTempDegreeOnly as Boolean = false;
     hidden var propDistanceUnit as Number = 0;
     hidden var propIsMetricDistance as Boolean = true;
     hidden var propWindUnit as Number = 0;
@@ -348,6 +349,7 @@ class Segment34View extends WatchUi.WatchFace {
         }
         propTempUnit = p.getValue("tempUnit") as Number;
         propShowTempUnit = p.getValue("showTempUnit") as Boolean;
+        propTempDegreeOnly = p.getValue("tempDegreeOnly") as Boolean;
         propDistanceUnit = p.getValue("distanceUnit") as Number;
         propIsMetricDistance = (System.getDeviceSettings().distanceUnits == System.UNIT_METRIC and propDistanceUnit == 0) or propDistanceUnit == 1;
         propWindUnit = p.getValue("windUnit") as Number;
@@ -1280,7 +1282,7 @@ class Segment34View extends WatchUi.WatchFace {
             try { weatherCondition = weatherStorage.read(); } catch(e) {}
         }
         cachedTempUnit = weatherHelper.getTempUnit(propTempUnit);
-        weatherHelper.update(weatherCondition, wxError, cachedTempUnit, propShowTempUnit, propWindUnit, propPrecipAmountUnit, propIs24H, propHourFormat);
+        weatherHelper.update(weatherCondition, wxError, cachedTempUnit, temperatureSuffix(propShowTempUnit, propTempDegreeOnly, cachedTempUnit), propWindUnit, propPrecipAmountUnit, propIs24H, propHourFormat);
         var wantsFirst = propTopPartShows >= 3 || propWeatherLine1Shows == 60 || propWeatherLine2Shows == 60;
         var wantsSecond = (propTopPartShows < 3 && propWeatherLine1Shows == 61) || propWeatherLine2Shows == 61;
         weatherIconText1 = wantsFirst && weatherIconIndex1 >= 0 ? formatIconText(propWeatherFormat1, weatherIconIndex1) : null;

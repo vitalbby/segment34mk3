@@ -208,4 +208,5 @@
     <string id="settings_top_show_moon" scope="settings">Pokaż Księżyc</string>
     <string id="settings_moon_left_icon" scope="settings">Tryb Księżyca: lewa ikona stanu</string>
     <string id="settings_moon_right_icon" scope="settings">Tryb Księżyca: prawa ikona stanu</string>
+    <string id="settings_temp_degree_only" scope="settings">Temperatura: pokazuj ° zamiast C/F (ustawienie nadrzędne)</string>
 </strings>
