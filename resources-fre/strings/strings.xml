@@ -202,6 +202,11 @@
     <string id="settings_moon_illumination" scope="settings">Illumination lune % (approximative)</string>
     <string id="settings_phone_connected" scope="settings">Téléphone connecté</string>
     <string id="settings_sleep_score" scope="settings">Score de sommeil</string>
-    <string id="settings_weather_format_1" scope="settings">Format météo 1 (t=temp w=vent g=rafales h=humidité p=%précip r=qté_précip x=proch_pluie u=UV m=UV max 8h l=max/min f=ressenti c=conditions s=conditions abrégées n=ville(OWM uniq.) o=heure_obs)</string>
-    <string id="settings_weather_format_2" scope="settings">Format météo 2 (t=temp w=vent g=rafales h=humidité p=%précip r=qté_précip x=proch_pluie u=UV m=UV max 8h l=max/min f=ressenti c=conditions s=conditions abrégées n=ville(OWM uniq.) o=heure_obs)</string>
+    <string id="settings_weather_format_1" scope="settings">Format météo 1 (i=icône météo actuelle t=temp w=vent g=rafales h=humidité p=%précip r=qté_précip x=proch_pluie u=UV m=UV max 8h l=max/min f=ressenti c=conditions s=conditions abrégées n=ville(OWM uniq.) o=heure_obs)</string>
+    <string id="settings_weather_format_2" scope="settings">Format météo 2 (i=icône météo actuelle t=temp w=vent g=rafales h=humidité p=%précip r=qté_précip x=proch_pluie u=UV m=UV max 8h l=max/min f=ressenti c=conditions s=conditions abrégées n=ville(OWM uniq.) o=heure_obs)</string>
+    <string id="settings_top_weather_icon" scope="settings">Météo actuelle</string>
+    <string id="settings_top_show_moon" scope="settings">Afficher la Lune</string>
+    <string id="settings_moon_left_icon" scope="settings">Affichage de la Lune : icône d’état à gauche</string>
+    <string id="settings_moon_right_icon" scope="settings">Affichage de la Lune : icône d’état à droite</string>
+    <string id="settings_temp_degree_only" scope="settings">Température : afficher ° au lieu de C/F (prioritaire)</string>
 </strings>

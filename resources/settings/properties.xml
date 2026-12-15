@@ -10,6 +10,7 @@
     <property id="tempUnit" type="number">0</property>
     <property id="distanceUnit" type="number">0</property>
     <property id="showTempUnit" type="boolean">true</property>
+    <property id="tempDegreeOnly" type="boolean">false</property>
     <property id="windUnit" type="number">0</property>
     <property id="precipAmountUnit" type="number">0</property>
     <property id="pressureUnit" type="number">0</property>
@@ -17,6 +18,8 @@
     <property id="secondsShows" type="number">-3</property>
     <property id="showSeconds" type="boolean">true</property>
     <property id="topPartShows" type="number">0</property>
+    <property id="moonLeftIcon" type="number">-2</property>
+    <property id="moonRightIcon" type="number">-2</property>
     <property id="sunriseFieldShows" type="number">35</property>
     <property id="sunsetFieldShows" type="number">36</property>
     <property id="histogramData" type="number">0</property>

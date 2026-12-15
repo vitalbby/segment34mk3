@@ -200,6 +200,11 @@
     <string id="settings_moon_illumination" scope="settings">Iluminación lunar % (aproximada)</string>
     <string id="settings_phone_connected" scope="settings">Teléfono conectado</string>
     <string id="settings_sleep_score" scope="settings">Puntuación de sueño</string>
-    <string id="settings_weather_format_1" scope="settings">Formato clima 1 (t=temp w=viento g=ráfagas h=humedad p=%precip r=cant_precip x=próx_lluvia u=UV m=UV máx 8h l=máx/mín f=sensación c=condiciones s=condiciones breves n=ciudad(solo OWM) o=hora_obs)</string>
-    <string id="settings_weather_format_2" scope="settings">Formato clima 2 (t=temp w=viento g=ráfagas h=humedad p=%precip r=cant_precip x=próx_lluvia u=UV m=UV máx 8h l=máx/mín f=sensación c=condiciones s=condiciones breves n=ciudad(solo OWM) o=hora_obs)</string>
+    <string id="settings_weather_format_1" scope="settings">Formato clima 1 (i=icono del tiempo actual t=temp w=viento g=ráfagas h=humedad p=%precip r=cant_precip x=próx_lluvia u=UV m=UV máx 8h l=máx/mín f=sensación c=condiciones s=condiciones breves n=ciudad(solo OWM) o=hora_obs)</string>
+    <string id="settings_weather_format_2" scope="settings">Formato clima 2 (i=icono del tiempo actual t=temp w=viento g=ráfagas h=humedad p=%precip r=cant_precip x=próx_lluvia u=UV m=UV máx 8h l=máx/mín f=sensación c=condiciones s=condiciones breves n=ciudad(solo OWM) o=hora_obs)</string>
+    <string id="settings_top_weather_icon" scope="settings">Tiempo actual</string>
+    <string id="settings_top_show_moon" scope="settings">Mostrar la Luna</string>
+    <string id="settings_moon_left_icon" scope="settings">Modo Luna: icono de estado izquierdo</string>
+    <string id="settings_moon_right_icon" scope="settings">Modo Luna: icono de estado derecho</string>
+    <string id="settings_temp_degree_only" scope="settings">Temperatura: mostrar ° en lugar de C/F (tiene prioridad)</string>
 </strings>

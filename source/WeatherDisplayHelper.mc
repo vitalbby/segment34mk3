@@ -13,7 +13,7 @@ class WeatherDisplayHelper {
     hidden var _w as StoredWeather or Null = null;
     hidden var _wxError as String or Null = null;
     hidden var _tempUnit as String = "C";
-    hidden var _showTempUnit as Boolean = true;
+    hidden var _tempSuffix as String = "C";
     hidden var _windUnit as Number = 0;
     hidden var _precipAmountUnit as Number = 0;
     hidden var _is24H as Boolean = false;
@@ -38,7 +38,7 @@ class WeatherDisplayHelper {
         w as StoredWeather or Null,
         wxError as String or Null,
         tempUnit as String,
-        showTempUnit as Boolean,
+        tempSuffix as String,
         windUnit as Number,
         precipAmountUnit as Number,
         is24H as Boolean,
@@ -47,7 +47,7 @@ class WeatherDisplayHelper {
         _w = w;
         _wxError = wxError;
         _tempUnit = tempUnit;
-        _showTempUnit = showTempUnit;
+        _tempSuffix = tempSuffix;
         _windUnit = windUnit;
         _precipAmountUnit = precipAmountUnit;
         _is24H = is24H;
@@ -127,7 +127,7 @@ class WeatherDisplayHelper {
     function getTemperature() as String {
         if (_w != null and (_w as StoredWeather).temperature != null) {
             var temp_val = (_w as StoredWeather).temperature;
-            return formatTemperature(convertTemperature(temp_val, _tempUnit), _showTempUnit, _tempUnit);
+            return formatTemperature(convertTemperature(temp_val, _tempUnit), _tempSuffix);
         }
         return "";
     }
@@ -175,7 +175,7 @@ class WeatherDisplayHelper {
 
     function getFeelsLike() as String {
         if (_w != null and (_w as StoredWeather).feelsLikeTemperature != null) {
-            return formatTemperature(convertTemperature((_w as StoredWeather).feelsLikeTemperature, _tempUnit), _showTempUnit, _tempUnit);
+            return formatTemperature(convertTemperature((_w as StoredWeather).feelsLikeTemperature, _tempUnit), _tempSuffix);
         }
         return "";
     }
@@ -235,7 +235,7 @@ class WeatherDisplayHelper {
             if ((_w as StoredWeather).highTemperature != null and (_w as StoredWeather).lowTemperature != null) {
                 var high = convertTemperature((_w as StoredWeather).highTemperature, _tempUnit);
                 var low  = convertTemperature((_w as StoredWeather).lowTemperature,  _tempUnit);
-                ret = formatTemperature(high, _showTempUnit, _tempUnit) + "/" + formatTemperature(low, _showTempUnit, _tempUnit);
+                ret = formatTemperature(high, _tempSuffix) + "/" + formatTemperature(low, _tempSuffix);
             }
         }
         return ret;
@@ -281,6 +281,11 @@ class WeatherDisplayHelper {
         return "DRY IN " + dur;
     }
 
+    static function iconFormatIndex(format as String) as Number {
+        var at = format.find("i");
+        return at == null ? -1 : at;
+    }
+
     function getWeatherByFormat(format as String) as String {
         var result = "";
         var i = 0;
@@ -303,7 +308,7 @@ class WeatherDisplayHelper {
             else if (ch.equals("n")) { result = result + getCityName(); }
             else if (ch.equals("o")) { result = result + getObservationTime(); }
             else if (ch.equals("x")) { result = result + formatRainForecast(_rain, Time.now().value()); }
-            else { result = result + ch; }
+            else if (!ch.equals("i")) { result = result + ch; }
             i += 1;
         }
         return result;
@@ -326,7 +331,7 @@ class WeatherDisplayHelper {
         if (tempIterator != null) {
             var temp = tempIterator.next();
             if (temp != null && temp.data != null) {
-                return formatTemperature(convertTemperature(temp.data, _tempUnit), _showTempUnit, _tempUnit);
+                return formatTemperature(convertTemperature(temp.data, _tempUnit), _tempSuffix);
             }
         }
         return "";
@@ -353,14 +358,14 @@ class WeatherDisplayHelper {
 
     function getHighTempFormatted() as String {
         if (_w != null && (_w as StoredWeather).highTemperature != null) {
-            return formatTemperature(convertTemperature((_w as StoredWeather).highTemperature, _tempUnit), _showTempUnit, _tempUnit);
+            return formatTemperature(convertTemperature((_w as StoredWeather).highTemperature, _tempUnit), _tempSuffix);
         }
         return "";
     }
 
     function getLowTempFormatted() as String {
         if (_w != null && (_w as StoredWeather).lowTemperature != null) {
-            return formatTemperature(convertTemperature((_w as StoredWeather).lowTemperature, _tempUnit), _showTempUnit, _tempUnit);
+            return formatTemperature(convertTemperature((_w as StoredWeather).lowTemperature, _tempUnit), _tempSuffix);
         }
         return "";
     }

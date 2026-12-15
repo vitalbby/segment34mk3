@@ -1,7 +1,7 @@
 info face="LED" size=20 bold=0 italic=0 smooth=1 spacing=1,1
-common lineHeight=20 base=20 scaleW=204 scaleH=20 pages=1
+common lineHeight=20 base=20 scaleW=1230 scaleH=20 pages=1
 page id=0 file="led_inbetween.png"
-chars count=11
+chars count=80
 char id=48 x=0 y=0 width=14 height=20 xoffset=0 yoffset=0 xadvance=18 page=0
 char id=49 x=18 y=0 width=8 height=20 xoffset=3 yoffset=0 xadvance=18 page=0
 char id=50 x=30 y=0 width=14 height=20 xoffset=0 yoffset=0 xadvance=18 page=0
@@ -85,3 +85,4 @@ char id=262 x=1163 y=0 width=14 height=20 xoffset=0 yoffset=0 xadvance=18 page=0
 char id=323 x=1178 y=0 width=14 height=20 xoffset=0 yoffset=0 xadvance=18 page=0
 char id=377 x=1193 y=0 width=14 height=20 xoffset=0 yoffset=0 xadvance=18 page=0
 char id=43 x=1208 y=0 width=14 height=20 xoffset=0 yoffset=0 xadvance=18 page=0
+char id=176 x=1222 y=0 width=7 height=7 xoffset=1 yoffset=1 xadvance=9 page=0

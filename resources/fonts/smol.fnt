@@ -1,7 +1,7 @@
 info face="Smol" size=13 bold=0 italic=0 smooth=1 spacing=1,1
-common lineHeight=13 base=13 scaleW=244 scaleH=16 pages=1
+common lineHeight=13 base=13 scaleW=250 scaleH=16 pages=1
 page id=0 file="smol.png"
-chars count=60
+chars count=87
 
 char id=65 x=0 y=0 width=5 height=8 xoffset=0 yoffset=3 xadvance=6 page=0
 char id=66 x=8 y=0 width=5 height=8 xoffset=0 yoffset=3 xadvance=6 page=0
@@ -92,3 +92,4 @@ char id=379 x=126 y=16 width=5 height=13 xoffset=0 yoffset=0 xadvance=6 page=0
 char id=377 x=134 y=16 width=5 height=13 xoffset=0 yoffset=0 xadvance=6 page=0
 char id=323 x=142 y=16 width=5 height=13 xoffset=0 yoffset=0 xadvance=6 page=0
 char id=321 x=149 y=16 width=5 height=13 xoffset=0 yoffset=0 xadvance=6 page=0
+char id=176 x=244 y=0 width=5 height=5 xoffset=1 yoffset=1 xadvance=7 page=0
