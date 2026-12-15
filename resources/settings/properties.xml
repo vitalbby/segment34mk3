@@ -17,6 +17,8 @@
     <property id="secondsShows" type="number">-3</property>
     <property id="showSeconds" type="boolean">true</property>
     <property id="topPartShows" type="number">0</property>
+    <property id="moonLeftIcon" type="number">-2</property>
+    <property id="moonRightIcon" type="number">-2</property>
     <property id="sunriseFieldShows" type="number">35</property>
     <property id="sunsetFieldShows" type="number">36</property>
     <property id="histogramData" type="number">0</property>

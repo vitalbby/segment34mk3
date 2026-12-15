@@ -281,6 +281,11 @@ class WeatherDisplayHelper {
         return "DRY IN " + dur;
     }
 
+    static function iconFormatIndex(format as String) as Number {
+        var at = format.find("i");
+        return at == null ? -1 : at;
+    }
+
     function getWeatherByFormat(format as String) as String {
         var result = "";
         var i = 0;
@@ -303,7 +308,7 @@ class WeatherDisplayHelper {
             else if (ch.equals("n")) { result = result + getCityName(); }
             else if (ch.equals("o")) { result = result + getObservationTime(); }
             else if (ch.equals("x")) { result = result + formatRainForecast(_rain, Time.now().value()); }
-            else { result = result + ch; }
+            else if (!ch.equals("i")) { result = result + ch; }
             i += 1;
         }
         return result;

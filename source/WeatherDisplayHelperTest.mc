@@ -1,6 +1,14 @@
 import Toybox.Test;
 import Toybox.Lang;
 
+(:test)
+function testWeatherIconTokenKeepsPosition(logger as Test.Logger) as Boolean {
+    return WeatherDisplayHelper.iconFormatIndex("t i w") == 2
+        && WeatherDisplayHelper.iconFormatIndex("i t") == 0
+        && WeatherDisplayHelper.iconFormatIndex("l w h") == -1
+        && (new WeatherDisplayHelper()).getWeatherByFormat("i").equals("");
+}
+
 // Unit tests for WeatherDisplayHelper.maxUvIndexNext8h()
 // Max UV index over the next 8 hours from the hourly forecast stored in
 // Application.Storage. Window matches the precip graph convention:

@@ -82,6 +82,8 @@ class Segment34View extends WatchUi.WatchFace {
     hidden var fontLabel as WatchUi.FontResource?;
     hidden var fontTinyData as WatchUi.FontResource?;
     hidden var fontSmallData as WatchUi.FontResource?;
+    hidden var fontWeatherCompact as WatchUi.FontResource?;
+    hidden var roundWeatherScreen as Boolean = true;
     hidden var fontAODData as WatchUi.FontResource?;
     hidden var fontBottomData as WatchUi.FontResource?;
     hidden var fontBattery as WatchUi.FontResource?;
@@ -177,6 +179,9 @@ class Segment34View extends WatchUi.WatchFace {
     hidden var propPrecipAmountUnit as Number = 0;
     hidden var propPressureUnit as Number = 0;
     hidden var propTopPartShows as Number = 0;
+    hidden var propMoonLeftIcon as Number = -2;
+    hidden var propMoonRightIcon as Number = -2;
+
     hidden var propGraphData as Number = 0;
     hidden var propSunriseFieldShows as Number = 39;
     hidden var propSunsetFieldShows as Number = 40;
@@ -184,6 +189,10 @@ class Segment34View extends WatchUi.WatchFace {
     hidden var propWeatherLine2Shows as Number = 80;
     hidden var propWeatherFormat1 as String = "t w p";
     hidden var propWeatherFormat2 as String = "c";
+    hidden var weatherIconIndex1 as Number = -1;
+    hidden var weatherIconIndex2 as Number = -1;
+    hidden var weatherIconText1 as Array<String>?;
+    hidden var weatherIconText2 as Array<String>?;
     hidden var propDateFormat as Number = 0;
     hidden var propDateCustomFormat as String = "DDD, DD MMMM";
     hidden var propNotificationCountShows as Number = 36;
@@ -216,6 +225,7 @@ class Segment34View extends WatchUi.WatchFace {
         canBurnIn = System.getDeviceSettings().requiresBurnInProtection;
         screenHeight = Toybox.System.getDeviceSettings().screenHeight;
         screenWidth = Toybox.System.getDeviceSettings().screenWidth;
+        roundWeatherScreen = System.getDeviceSettings().screenShape == System.SCREEN_SHAPE_ROUND;
         centerX = Math.round(screenWidth / 2);
         centerY = Math.round(screenHeight / 2);
         marginY = Math.round(screenHeight / 30);
@@ -226,8 +236,9 @@ class Segment34View extends WatchUi.WatchFace {
     hidden function reloadSettings() as Void {
         updateProperties();
         loadResources();
+        fontWeatherCompact = null;
 
-        if(propTopPartShows == 0) {
+        if(propTopPartShows == 0 || propTopPartShows == 4) {
             fontMoon = Application.loadResource(Rez.Fonts.moon);
         } else {
             fontMoon = null;
@@ -279,6 +290,9 @@ class Segment34View extends WatchUi.WatchFace {
         propClockFont = p.getValue("clockFont") as Number;
         propFontSize = p.getValue("fontSize") as Number;
         propTopPartShows = p.getValue("topPartShows") as Number;
+        propMoonLeftIcon = p.getValue("moonLeftIcon") as Number;
+        propMoonRightIcon = p.getValue("moonRightIcon") as Number;
+
         propGraphData = p.getValue("histogramData") as Number;
         propGraphSize = p.getValue("histogramSize") as Number;
         propGraphStyle = p.getValue("graphStyle") as Number;
@@ -293,6 +307,8 @@ class Segment34View extends WatchUi.WatchFace {
         propWeatherLine2Shows = p.getValue("weatherLine2Shows") as Number;
         propWeatherFormat1 = p.getValue("weatherFormat1") as String;
         propWeatherFormat2 = p.getValue("weatherFormat2") as String;
+        weatherIconIndex1 = WeatherDisplayHelper.iconFormatIndex(propWeatherFormat1);
+        weatherIconIndex2 = WeatherDisplayHelper.iconFormatIndex(propWeatherFormat2);
         propDateFieldShows = p.getValue("dateFieldShows") as Number;
         propShowSeconds = p.getValue("showSeconds") as Boolean;
         propAlwaysShowSeconds = p.getValue("alwaysShowSeconds") as Boolean;
@@ -1049,7 +1065,7 @@ class Segment34View extends WatchUi.WatchFace {
             updateColorTheme();
             updateWeather();
             dataHelper.updateVo2History();
-            _cachedMoonStr = (propTopPartShows == 0) ? moonPhase(nowMoment, propHemisphere) : "";
+            _cachedMoonStr = fontMoon != null ? moonPhase(nowMoment, propHemisphere) : "";
         }
 
         if(lastUpdate == null or unix_timestamp - lastUpdate >= propUpdateFreq) {
@@ -1129,11 +1145,13 @@ class Segment34View extends WatchUi.WatchFace {
         values[:dataLabelBottomFourth] = resolver.strLabelBottomFourth;
 
         var fieldWidths = _activeFieldWidths;
-        if(propTopPartShows != 2) {
+        if(propTopPartShows < 2) {
             values[:dataTopLeft] = resolver.getValueByType(propSunriseFieldShows, 5);
             values[:dataTopRight] = resolver.getValueByType(propSunsetFieldShows, 5);
         }
-        values[:dataAboveLine1] = resolver.getValueByTypeWithUnit(propWeatherLine1Shows, 10);
+        if(propTopPartShows < 3) {
+            values[:dataAboveLine1] = resolver.getValueByTypeWithUnit(propWeatherLine1Shows, 10);
+        }
         values[:dataAboveLine2] = resolver.getValueByTypeWithUnit(propWeatherLine2Shows, 10);
         values[:dataBelow] = resolver.getValueByTypeWithUnit(propDateFieldShows, 10);
         values[:dataNotifications] = resolver.getValueByType(propNotificationCountShows, 2);
@@ -1146,6 +1164,12 @@ class Segment34View extends WatchUi.WatchFace {
         }
         computeBottomField2Values(values, currentMinute);
         var devSettings = System.getDeviceSettings();
+        if(propTopPartShows == 4) {
+            values[:moonLeft] = dataHelper.getIconState(propMoonLeftIcon, devSettings);
+            values[:moonRight] = dataHelper.getIconState(propMoonRightIcon, devSettings);
+            values[:moonLeftCount] = dataHelper.getIconCountOverlay(propMoonLeftIcon, devSettings);
+            values[:moonRightCount] = dataHelper.getIconCountOverlay(propMoonRightIcon, devSettings);
+        }
         values[:dataIcon1] = dataHelper.getIconState(propIcon1, devSettings);
         values[:dataIcon2] = dataHelper.getIconState(propIcon2, devSettings);
         values[:dataIcon1Count] = dataHelper.getIconCountOverlay(propIcon1, devSettings);
@@ -1257,9 +1281,83 @@ class Segment34View extends WatchUi.WatchFace {
         }
         cachedTempUnit = weatherHelper.getTempUnit(propTempUnit);
         weatherHelper.update(weatherCondition, wxError, cachedTempUnit, propShowTempUnit, propWindUnit, propPrecipAmountUnit, propIs24H, propHourFormat);
+        var wantsFirst = propTopPartShows >= 3 || propWeatherLine1Shows == 60 || propWeatherLine2Shows == 60;
+        var wantsSecond = (propTopPartShows < 3 && propWeatherLine1Shows == 61) || propWeatherLine2Shows == 61;
+        weatherIconText1 = wantsFirst && weatherIconIndex1 >= 0 ? formatIconText(propWeatherFormat1, weatherIconIndex1) : null;
+        weatherIconText2 = wantsSecond && weatherIconIndex2 >= 0 ? formatIconText(propWeatherFormat2, weatherIconIndex2) : null;
     }
 
     // === DRAW CHAIN ===
+
+    hidden function formatIconText(format as String, at as Number) as Array<String> {
+        var before = at == 0 ? "" : weatherHelper.getWeatherByFormat(format.substring(0, at));
+        var after = at + 1 == format.length() ? "" : weatherHelper.getWeatherByFormat(format.substring(at + 1, format.length()));
+        return [before, after];
+    }
+
+    hidden function drawWeatherFormat(dc as Dc, parts as Array<String>?, text as String, centerY as Number, glyphHeight as Number) as Void {
+        var condition = weatherCondition == null ? null : weatherCondition.condition;
+        var kind = WeatherGlyph.kind(condition);
+        var showIcon = parts != null && kind != WeatherGlyph.NONE && glyphHeight >= WeatherGlyph.MIN_HEIGHT;
+        var before = showIcon ? parts[0] : text;
+        var after = showIcon ? parts[1] : "";
+        var font = fontSmallData;
+        var leftWidth = dc.getTextWidthInPixels(before, font);
+        var rightWidth = dc.getTextWidthInPixels(after, font);
+        var halfGlyph = showIcon ? 27 * glyphHeight / 40 : 0;
+        var fitHeight = showIcon && glyphHeight > smallDataHeight ? glyphHeight : smallDataHeight;
+        var available = WeatherGlyph.safeRowWidth(screenWidth, screenHeight, centerY, fitHeight, roundWeatherScreen);
+        if(leftWidth + rightWidth + 2 * halfGlyph > available) {
+            if(fontWeatherCompact == null) {
+                if(smallDataHeight > 20) {
+                    fontWeatherCompact = loadFontVariant(Rez.Fonts.led, Rez.Fonts.led_inbetween, Rez.Fonts.led_lines, propSmallFontVariant);
+                } else if(smallDataHeight > 13) {
+                    fontWeatherCompact = loadFontVariant(Rez.Fonts.led_small, Rez.Fonts.led_small_readable, Rez.Fonts.led_small_lines, propSmallFontVariant);
+                } else {
+                    fontWeatherCompact = fontSmallData;
+                }
+            }
+            font = fontWeatherCompact;
+            leftWidth = dc.getTextWidthInPixels(before, font);
+            rightWidth = dc.getTextWidthInPixels(after, font);
+        }
+        if(showIcon && leftWidth + rightWidth + 2 * halfGlyph > available) {
+            glyphHeight = WeatherGlyph.fittedHeight(glyphHeight, available - leftWidth - rightWidth);
+            halfGlyph = 27 * glyphHeight / 40;
+            if(glyphHeight == 0) {
+                // Prefer readings over the icon when the configured line is too wide.
+                showIcon = false;
+                before = text;
+                after = "";
+                leftWidth = dc.getTextWidthInPixels(before, font);
+                rightWidth = 0;
+            }
+        }
+        if(!showIcon && leftWidth > available) {
+            var end = text.length();
+            var suffix = "...";
+            if(dc.getTextWidthInPixels(suffix, font) > available) { return; }
+            while(end > 0 && leftWidth > available) {
+                end -= 1;
+                before = (end > 0 ? text.substring(0, end) : "") + suffix;
+                leftWidth = dc.getTextWidthInPixels(before, font);
+            }
+        }
+        var x = WeatherGlyph.rowLeft(centerX, 2 * halfGlyph, 0, leftWidth + rightWidth);
+        var justify = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+        if(before.length() > 0) { dc.drawText(x, centerY, font, before, justify); }
+        if(showIcon) { WeatherGlyph.draw(dc, x + leftWidth + halfGlyph, centerY - glyphHeight / 2, glyphHeight, kind); }
+        if(after.length() > 0) { dc.drawText(x + leftWidth + 2 * halfGlyph, centerY, font, after, justify); }
+    }
+
+    hidden function drawAboveLine(dc as Dc, y as Number, selection as Number, text as String) as Void {
+        var parts = selection == 60 ? weatherIconText1 : (selection == 61 ? weatherIconText2 : null);
+        if(parts == null) {
+            dc.drawText(centerX, y, fontSmallData, text, Graphics.TEXT_JUSTIFY_CENTER);
+        } else {
+            drawWeatherFormat(dc, parts, text, y + smallDataHeight / 2, smallDataHeight - 2);
+        }
+    }
 
     hidden function drawWatchface(dc as Dc, now as Gregorian.Info, aod as Boolean, values as Dictionary, skipClear as Boolean) as Void {
         // Clear
@@ -1269,8 +1367,24 @@ class Segment34View extends WatchUi.WatchFace {
         var yn2 = yn1 - marginY - smallDataHeight;
         var yn3 = yn2 - marginY - labelHeight - tinyDataHeight - halfMarginY - aboveLine2Adjustment;
 
-        // Draw Top data fields or graph
-        if(propTopPartShows == 2) {
+        // Draw Top data fields, graph or current weather.
+        if(propTopPartShows >= 3) {
+            var moonOffset = labelHeight + halfMarginY;
+            var moonCenter = yn3 + (moonOffset + tinyDataHeight) / 2 + 2;
+            if(propTopPartShows == 4) {
+                dc.setColor(theme.colors[moon], Graphics.COLOR_TRANSPARENT);
+                dc.drawText(centerX, moonCenter, fontMoon, values[:dataMoon], Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+                var iconOffset = dc.getTextWidthInPixels(values[:dataMoon], fontMoon) / 2 + halfMarginY + 2;
+                drawIconWithOverlay(dc, centerX - iconOffset, moonCenter, Graphics.TEXT_JUSTIFY_RIGHT, values[:moonLeft], values[:moonLeftCount], null);
+                drawIconWithOverlay(dc, centerX + iconOffset, moonCenter, Graphics.TEXT_JUSTIFY_LEFT, values[:moonRight], values[:moonRightCount], null);
+            }
+
+            dc.setColor(theme.colors[dataVal], Graphics.COLOR_TRANSPARENT);
+            var row = WeatherGlyph.rowBounds(moonCenter, propTopPartShows == 4 ? dc.getFontHeight(fontMoon) : 20, yn1);
+            var glyphHeight = row[1] - row[0];
+            var rowCenterY = glyphHeight >= smallDataHeight ? row[0] + glyphHeight / 2 : yn2 + smallDataHeight / 2;
+            drawWeatherFormat(dc, weatherIconText1, weatherHelper.getWeatherLine(true, propWeatherFormat1), rowCenterY, glyphHeight);
+        } else if(propTopPartShows == 2) {
             var bottomLabelSpace = propGraphXAxisLabels ? labelHeight + 2 : 0;
             yn3 = yn2 - marginY - graphHeight - bottomLabelSpace;
             graphRenderer.drawGraph(dc, values[:dataGraph1], values[:dataGraph1b], centerX, yn3, graphHeight, theme.colors);
@@ -1307,8 +1421,10 @@ class Segment34View extends WatchUi.WatchFace {
 
         // Draw Lines above clock
         dc.setColor(theme.colors[dataVal], Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, yn2, fontSmallData, values[:dataAboveLine1], Graphics.TEXT_JUSTIFY_CENTER);
-        dc.drawText(centerX, yn1, fontSmallData, values[:dataAboveLine2], Graphics.TEXT_JUSTIFY_CENTER);        
+        if(propTopPartShows < 3) {
+            drawAboveLine(dc, yn2, propWeatherLine1Shows, values[:dataAboveLine1]);
+        }
+        drawAboveLine(dc, yn1, propWeatherLine2Shows, values[:dataAboveLine2]);
 
         if(!aod) {
             // Draw Clock

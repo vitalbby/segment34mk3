@@ -148,7 +148,34 @@
                 <listEntry value="0">@Strings.settings_two_small_data</listEntry>
                 <listEntry value="1">@Strings.settings_two_small_data_fields</listEntry>
                 <listEntry value="2">@Strings.settings_graph_mode</listEntry>
+                <listEntry value="3">@Strings.settings_top_weather_icon</listEntry>
+                <listEntry value="4">@Strings.settings_top_show_moon</listEntry>
             </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.moonLeftIcon" title="@Strings.settings_moon_left_icon">
+        <settingConfig type="list">
+            <listEntry value="-2">@Strings.settings_hidden</listEntry>
+            <listEntry value="1">@Strings.settings_alarm</listEntry>
+            <listEntry value="2">@Strings.settings_do_not_disturb</listEntry>
+            <listEntry value="3">@Strings.settings_bluetooth_on_off</listEntry>
+            <listEntry value="4">@Strings.settings_bluetooth_just_when_off</listEntry>
+            <listEntry value="6">@Strings.settings_notification_icon</listEntry>
+            <listEntry value="7">@Strings.settings_notification_icon_with_count</listEntry>
+            <listEntry value="9">@Strings.settings_phone_connected</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.moonRightIcon" title="@Strings.settings_moon_right_icon">
+        <settingConfig type="list">
+            <listEntry value="-2">@Strings.settings_hidden</listEntry>
+            <listEntry value="1">@Strings.settings_alarm</listEntry>
+            <listEntry value="2">@Strings.settings_do_not_disturb</listEntry>
+            <listEntry value="3">@Strings.settings_bluetooth_on_off</listEntry>
+            <listEntry value="4">@Strings.settings_bluetooth_just_when_off</listEntry>
+            <listEntry value="6">@Strings.settings_notification_icon</listEntry>
+            <listEntry value="7">@Strings.settings_notification_icon_with_count</listEntry>
+            <listEntry value="9">@Strings.settings_phone_connected</listEntry>
+        </settingConfig>
     </setting>
 
     <setting propertyKey="@Properties.sunriseFieldShows" title="@Strings.settings_top_left_small">
